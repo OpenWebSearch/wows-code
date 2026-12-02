@@ -1,4 +1,4 @@
-python-terrier
+python-terrier==0.13.2
 tira
 ir_datasets
 tirex-tracker

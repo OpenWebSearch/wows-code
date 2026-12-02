@@ -2,14 +2,14 @@
 
 This directory contains example submissions.
 
-We use [TIRA.io](https://www.tira.io/task-overview/ir-lab-wise-2025) for submissions, you can either make run submissions (i.e., upload run files, e.g., via the command line) or optionally software submissions. We aim to collaboratively develop and prepare a set of [PyTerrier Artifacts](https://dl.acm.org/doi/abs/10.1145/3726302.3730147) for the datasets we collaboratively develop. An overview (currently in alpha development stage) of the available artifacts is available at [tira.io/tirex/pyterrier-artifacts-beta?query=ir-lab-wise-2026](https://www.tira.io/tirex/pyterrier-artifacts-beta?query=ir-lab-wise-2026).
+We use [TIRA.io](https://www.tira.io/task-overview/ir-lab-wise-2026) for submissions, you can either make run submissions (i.e., upload run files, e.g., via the command line) or optionally software submissions. We aim to collaboratively develop and prepare a set of [PyTerrier Artifacts](https://dl.acm.org/doi/abs/10.1145/3726302.3730147) for the datasets we collaboratively develop. An overview (currently in alpha development stage) of the available artifacts is available at [tira.io/tirex/pyterrier-artifacts-beta?query=ir-lab-wise-2026](https://www.tira.io/tirex/pyterrier-artifacts-beta?query=ir-lab-wise-2026).
 
 
 ## Available Datasets
 
 All datasets that we developed collaboratively are (while they are in progress, as soon as everything is finalized we will also mirror them to Zenodo properly) listed at [tira.io/datasets?query=ir-lab-wise-2026](https://www.tira.io/datasets?query=ir-lab-wise-2026).
 
-At the moment, the datasets are (TODO):
+At the moment, the datasets are:
 
 - `spot-check-20251122-training`: A tiny spot check dataset so that you can fastly ensure your approach gives valid outputs.
 - `radboud-validation-20251114-training`: A validation dataset created in the Radboud IR course.
@@ -56,7 +56,7 @@ If `tira-cli upload --dry-run --directory submission-skeleton` fails, log in fir
 ```
 # First login via your token from TIRA.io submission page
 tira-cli login --token YOUR-TOKEN-FROM-TIRA-IO
-tira-cli upload --directory submission-skeleton
+tira-cli upload --directory web-submission-skeleton
 ```
 
 ## Approaches
