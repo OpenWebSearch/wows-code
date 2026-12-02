@@ -1,0 +1,6 @@
+python-terrier
+tira
+ir_datasets
+tirex-tracker
+click
+chatnoir-pyterrier
