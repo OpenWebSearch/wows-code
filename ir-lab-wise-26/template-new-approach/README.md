@@ -13,10 +13,11 @@ This should yield an output like:
 Usage: retrieve.py [OPTIONS]
 
 Options:
-  --dataset [ir-ws26-agent-topics-20261208-training]
+  --dataset [ir-ws26-agent-topics-20261208-training|ir-ws26-student-topics-20261214-training|ir-ws26-radboud-topics-20261214-training]
                                   The dataset.  [required]
-  --output PATH                   The output directory.  [required]
-  --retrieval-model TEXT          The retrieval model.
+  --output PATH                   The output directory.
+  --retrieval-model TEXT          The retrieval model (e.g., BM25, PL2,
+                                  DirichletLM).
   --help                          Show this message and exit.
 ```
 

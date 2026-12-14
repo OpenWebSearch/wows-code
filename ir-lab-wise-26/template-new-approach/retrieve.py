@@ -5,8 +5,8 @@ from pathlib import Path
 from tira.third_party_integrations import ensure_pyterrier_is_loaded
 
 
-def get_index(pt_dataset, output_path):
-    index_dir = output_path / "indexes" / "default-text-pt-index"
+def get_index(pt_dataset, dataset_name, output_path):
+    index_dir = output_path / "indexes" / dataset_name / "default-text-pt-index"
     if not index_dir.is_dir():
         print("Build new index")
         pt.terrier.IterDictIndexer(str(index_dir.absolute()), meta={'docno' : 100}, verbose=True).index(pt_dataset.get_corpus_iter())
@@ -30,7 +30,7 @@ def run_retrieval(output, index, dataset, retrieval_model, text_field_to_retriev
     pt.io.write_results(run, target_file)
 
 @click.command()
-@click.option("--dataset", type=click.Choice(["ir-ws26-agent-topics-20261208-training"]), required=True, help="The dataset.")
+@click.option("--dataset", type=click.Choice(["ir-ws26-agent-topics-20261208-training", "ir-ws26-student-topics-20261214-training", "ir-ws26-radboud-topics-20261214-training"]), required=True, help="The dataset.")
 @click.option("--output", type=Path, required=False, default=Path("output"), help="The output directory.")
 @click.option("--retrieval-model", type=str, default="BM25", required=False, help="The retrieval model (e.g., BM25, PL2, DirichletLM).")
 def main(dataset, retrieval_model, output):
@@ -38,7 +38,7 @@ def main(dataset, retrieval_model, output):
 
     pt_dataset = pt.datasets.get_dataset(f"irds:ir-lab-wise-2026/{dataset}")
     
-    index = get_index(pt_dataset, output)
+    index = get_index(pt_dataset, dataset, output)
     run_retrieval(output, index, dataset, retrieval_model)
     
 
